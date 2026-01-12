@@ -1,0 +1,70 @@
+// 基础信息
+    {"key": "name", "label": "姓名/称呼", "explanation": "客户的姓名或常用称呼"},
+    {"key": "gender", "label": "性别", "explanation": "客户的性别"},
+    {"key": "age", "label": "年龄", "explanation": "客户的年龄（6-90）"},
+    {"key": "birthday", "label": "生日", "explanation": "客户生日（如8月2日）"},
+    {"key": "city", "label": "城市/住址", "explanation": "客户所在的城市或住址"},
+    {"key": "phone", "label": "手机号", "explanation": "客户的手机号码"},
+    {"key": "zodiac", "label": "星座", "explanation": "客户的星座"},
+    {"key": "occupation", "label": "职业", "explanation": "客户的职业"},
+    {"key": "identity_label", "label": "身份标签", "explanation": "客户的社会身份标签（如白领/宝妈/学生）"},
+    {"key": "spouse_job", "label": "配偶职业", "explanation": "客户配偶的职业"},
+    {"key": "children_job", "label": "子女职业", "explanation": "客户子女的职业/学业状况"},
+    {"key": "assets", "label": "资产状况", "explanation": "客户综合消费能力概述"},
+    {"key": "chronic_diseases", "label": "客户三高等疾病", "explanation": "高血压/糖尿病等慢性病情况"},
+    {"key": "pregnancy_lactation", "label": "客户孕期哺乳期", "explanation": "孕期/哺乳期等特殊生理状态"},
+    {"key": "special_beliefs", "label": "客户特殊信仰事宜", "explanation": "客户的特殊信仰/习惯"},
+
+    // 来源进度
+    {"key": "source_channel", "label": "客户来源渠道", "explanation": "客户来源渠道（如小红书/朋友推荐/抖音）"},
+    {"key": "customer_level", "label": "客户分级", "explanation": "客户需求明确程度（0-3）"},
+    {"key": "customer_journey", "label": "客户里程", "explanation": "邀约/到店/消费进度（0-3）"},
+
+    // 需求偏好
+    {"key": "desired_projects", "label": "客户想预约的项目", "explanation": "客户明确想预约的医美项目"},
+    {"key": "needs", "label": "客户需求", "explanation": "客户表达的需求（如抗老/瘦脸）"},
+    {"key": "pain_points", "label": "客户痛点", "explanation": "客户具体问题（如毛孔粗大）"},
+    {"key": "emotional_motivation", "label": "客户需求的情绪动机", "explanation": "客户需求背后的情绪动机"},
+    {"key": "expected_effect", "label": "客户期望效果", "explanation": "客户期望达到的美学效果"},
+    {"key": "past_procedures", "label": "客户做过的医美项目", "explanation": "客户做过的历史医美项目"},
+    {"key": "satisfaction_with_past", "label": "客户对做过项目的满意度", "explanation": "对历史项目的满意度评价"},
+    {"key": "adverse_experience", "label": "客户对做过项目的不良体验", "explanation": "历史项目中的不良体验"},
+    {"key": "institutions", "label": "客户做过项目的医美机构", "explanation": "历史项目对应的机构名称"},
+    {"key": "procedure_frequency", "label": "客户医美项目时间频率", "explanation": "历史项目的时间频率"},
+    {"key": "trauma_aversion", "label": "客户医美创伤抗拒情绪", "explanation": "对创伤/疼痛的抗拒情绪"},
+    {"key": "risk_items", "label": "风险项", "explanation": "医美相关风险项评估"},
+
+    // 消费能力
+    {"key": "budget_range", "label": "客户预算区间", "explanation": "客户的预算范围"},
+    {"key": "decision_deadline", "label": "客户决策时限", "explanation": "客户的决策周期（如1-2周）"},
+    {"key": "willingness_to_pay", "label": "客户支付意愿", "explanation": "客户的支付意愿（高/中/低）"},
+    {"key": "payment_barriers", "label": "阻碍客户支付的原因", "explanation": "客户的支付障碍（如价格/恢复期）"},
+    {"key": "lead_score", "label": "综合成交可能性分数", "explanation": "0-100分的成交可能性评估"},
+    {"key": "repurchase_potential_12m", "label": "十二个月复购潜力", "explanation": "未来12个月复购潜力"},
+    {"key": "spending_autonomy", "label": "客户自主消费能力", "explanation": "客户的消费决策权程度"},
+    {"key": "avg_spend_medical_beauty", "label": "客户医美平均消费金额", "explanation": "医美相关的平均消费水平"},
+    {"key": "loyalty", "label": "客户对店忠诚度", "explanation": "客户对门店的忠诚度"},
+
+    // 互动数据
+    {"key": "wechat_added_at", "label": "客户添加微信时间", "explanation": "首次添加微信的时间（系统计算）"},
+    {"key": "avg_response_time", "label": "客户平均回复时间", "explanation": "客户的平均回复延迟（系统计算）"},
+    {"key": "recent_msg_count_7d", "label": "客户近7日互动消息数量", "explanation": "近7天用户消息条数（系统计算）"},
+    {"key": "call_stats", "label": "客户来电通话次数与总时长", "explanation": "通话次数与总时长统计"},
+    {"key": "last_interaction_at", "label": "客户最近互动时间", "explanation": "最后互动时间（系统计算）"},
+    {"key": "chat_topics", "label": "客户聊天兴趣话题", "explanation": "聊天关注的话题"},
+    {"key": "chat_keywords", "label": "客户聊天高频关键词", "explanation": "聊天中的高频词"},
+    {"key": "moments_interaction_direction", "label": "朋友圈互动方向", "explanation": "朋友圈与助手的互动统计与方向"},
+    {"key": "moments_interest_topics", "label": "朋友圈兴趣主题", "explanation": "朋友圈体现的兴趣主题"},
+    {"key": "moments_summary", "label": "朋友圈画像总结", "explanation": "朋友圈内容所体现的人设/画像总结"},
+
+    // 个性情绪
+    {"key": "emotion_score", "label": "客户情绪评分", "explanation": "客户的情绪评分（1-100）"},
+    {"key": "personality_brief", "label": "客户性格简评", "explanation": "基于OCEAN维度的性格简评"},
+    {"key": "decision_style", "label": "客户决策风格", "explanation": "客户的决策偏好/风格"},
+    {"key": "emotion_tone", "label": "客户情绪基调", "explanation": "对话/朋友圈的情绪基调"},
+
+    // 综合总结与建议
+    {"key": "overall_summary", "label": "综合总结", "explanation": "基于所有非空分析字段内容，生成一段流畅连贯的中文总结，使用标准MD格式，避免使用英文"},
+    {"key": "action_1", "label": "动作一与建议时间", "explanation": "首要跟进行动与建议时间点"},
+    {"key": "action_2", "label": "动作二与建议时间", "explanation": "次要跟进行动与建议时间点"},
+    {"key": "alternatives", "label": "备选方案", "explanation": "可替代的策略或方案"},

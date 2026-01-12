@@ -1,0 +1,49 @@
+🧠 === 智能工具规划开始 ===
+💬 最近用户消息: 没有喔
+[LLM] request -> provider: openrouter, model: x-ai/grok-code-fast-1
+[LLM] routing -> OpenRouter | model: x-ai/grok-code-fast-1 | base_url: https://openrouter.ai/api/v1
+🚀 调用LLM进行工具规划...
+================================================================================
+🔍 [DEBUG-邀约判断] 开始执行judge_invitation_state
+================================================================================
+🔍 [DEBUG-邀约判断] 获取到 7 条消息
+[LLM] request -> provider: openrouter, model: x-ai/grok-code-fast-1
+[LLM] request -> provider: openrouter, model: x-ai/grok-code-fast-1
+[LLM] routing -> OpenRouter | model: x-ai/grok-code-fast-1 | base_url: https://openrouter.ai/api/v1
+[LLM] routing -> OpenRouter | model: x-ai/grok-code-fast-1 | base_url: https://openrouter.ai/api/v1
+2025-10-16T01:59:20.126854Z [info     ] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK" [httpx] api_variant=local_dev assistant_id=9e959c82-8569-466f-932b-efb796d62551 graph_id=agent langgraph_api_version=0.2.130 langgraph_node=analyze_decision request_id=4da3faec-8bf7-45d3-8b37-f83b48ba51ef run_attempt=1 run_id=1f0aa33b-74ac-64ea-aebd-c5c1aeac0234 thread_id=807ddd21-2787-409f-a5dc-321516caea9a thread_name=asyncio_11
+2025-10-16T01:59:20.158716Z [info     ] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK" [httpx] api_variant=local_dev assistant_id=9e959c82-8569-466f-932b-efb796d62551 graph_id=agent langgraph_api_version=0.2.130 langgraph_node=planning request_id=4da3faec-8bf7-45d3-8b37-f83b48ba51ef run_attempt=1 run_id=1f0aa33b-74ac-64ea-aebd-c5c1aeac0234 thread_id=807ddd21-2787-409f-a5dc-321516caea9a thread_name=asyncio_4
+2025-10-16T01:59:20.560611Z [info     ] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK" [httpx] api_variant=local_dev assistant_id=9e959c82-8569-466f-932b-efb796d62551 graph_id=agent langgraph_api_version=0.2.130 langgraph_node=analyze_decision request_id=4da3faec-8bf7-45d3-8b37-f83b48ba51ef run_attempt=1 run_id=1f0aa33b-74ac-64ea-aebd-c5c1aeac0234 thread_id=807ddd21-2787-409f-a5dc-321516caea9a thread_name=asyncio_1
+📝 LLM原始响应: []
+[DEBUG-工具规划] 原始模型响应: []
+[JSON解析-工具规划] 直接解析成功
+🔧 解析并过滤后的工具列表: []
+🎯 最终工具规划: []
+🧠 === 智能工具规划结束 ===
+
+
+🔧 === 并行工具执行开始 ===
+📝 没有需要执行的工具
+[DEBUG-状态评估] 原始模型响应: {"emotional_state": {"security_level": 0.6, "familiarity_level": 0.3, "comfort_level": 0.4, "gain_level": 0.3, "recognition_level": 0.2, "intimacy_level": 0.2, "trust_level": 0.3}, "customer_intent_level": "low", "customer_info": {"name": null, "phone": null, "appointment_time": null, "preferred_service": null}}
+[JSON解析-状态评估] 直接解析成功
+2025-10-16T01:59:24.943513Z [info     ] 响应验证完成 - 状态评估: 3 个字段           [response_validator] api_variant=local_dev assistant_id=9e959c82-8569-466f-932b-efb796d62551 graph_id=agent langgraph_api_version=0.2.130 langgraph_node=analyze_decision request_id=4da3faec-8bf7-45d3-8b37-f83b48ba51ef run_attempt=1 run_id=1f0aa33b-74ac-64ea-aebd-c5c1aeac0234 thread_id=807ddd21-2787-409f-a5dc-321516caea9a thread_name=asyncio_11
+[JSON解析-状态评估] 响应验证完成
+[DEBUG-状态评估] 解析结果: {'emotional_state': EmotionalState(security_level=0.6, familiarity_level=0.3, comfort_level=0.4, intimacy_level=0.2, gain_level=0.3, recognition_level=0.2, trust_level=0.3), 'customer_intent_level': 'low', 'customer_info': {'name': None, 'phone': None, 'appointment_time': None, 'preferred_service': None}}
+[DEBUG-意图分析] 原始模型响应: {
+    "intent_type": "general_chat",
+    "confidence": 0.95,
+    "extracted_info": {},
+    "requires_action": ["continue_engagement"]
+}
+[JSON解析-意图分析] 直接解析成功
+2025-10-16T01:59:26.272383Z [info     ] 响应验证完成 - 意图分析: 5 个字段           [response_validator] api_variant=local_dev assistant_id=9e959c82-8569-466f-932b-efb796d62551 graph_id=agent langgraph_api_version=0.2.130 langgraph_node=analyze_decision request_id=4da3faec-8bf7-45d3-8b37-f83b48ba51ef run_attempt=1 run_id=1f0aa33b-74ac-64ea-aebd-c5c1aeac0234 thread_id=807ddd21-2787-409f-a5dc-321516caea9a thread_name=asyncio_1
+[JSON解析-意图分析] 响应验证完成
+[DEBUG-意图分析] 解析结果: {'customer_intent': CustomerIntent(intent_type='general_chat', confidence=0.95, extracted_info={}, requires_action=['continue_engagement']), 'intent_type': 'general_chat', 'confidence': 0.95, 'extracted_info': {}, 'requires_action': ['continue_engagement']}
+邀约状态判断失败: Invalid format specifier ' 1,
+        "schedule_time": "2025-08-09T10:30:00+08:00", 
+        "invitation_project": null
+        ' for object of type 'str'
+[DEBUG] 可选工具已调用，情绪状态分析已执行
+[DEBUG] 更新子图输出到状态中
+[LLM] request -> provider: openrouter, model: deepseek/deepseek-chat-v3.1
+[LLM] routing -> OpenRouter | model: deepseek/deepseek-chat-v3.1 | base_url: https://openrouter.ai/api/v1

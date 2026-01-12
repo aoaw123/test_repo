@@ -1,0 +1,16 @@
+[TTS] 开始语音合成，assistant_id: e2e717c8-b068-4f04-9ddc-b303a3f9a55f
+[TTS] assistant_config keys: None
+[TTS] assistant_config为空或缺少voice_id，尝试从文件加载: e2e717c8-b068-4f04-9ddc-b303a3f9a55f
+[MultiAssistantConfigManager] 检测到异步环境阻塞，跳过同步文件读取: /home/liuz747/extra/huanmu/MAS/agents/persona_config/assistants_config/e2e717c8-b068-4f04-9ddc-b303a3f9a55f.json
+[MultiAssistantConfigManager] 检测到异步环境阻塞，跳过同步文件读取: /home/liuz747/extra/huanmu/MAS/agents/persona_config/assistants_config/default_assistant.json
+[TTS] 从文件重新加载配置: None
+[TTS] 从assistant_config获取 voice_id: None
+[TTS] assistant_config中没有voice_id，尝试获取运行时配置
+[TTS] 获取运行时配置: voice_id=qianyu_test, emotion=, speed=1
+[TTS] 使用 Minimax 语音合成: voice_id=qianyu_test, emotion=, speed=1
+[MINIMAX] 开始语音合成: voice_id=qianyu_test, emotion=, text=咋突然这么说啊，是不是想验证下我是真人嘛...
+[MINIMAX] 语音合成响应状态: 200
+[MINIMAX] 语音合成响应: {'data': {'audio': 'https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/audio%2Feffect%2F05351bbff5dda323eb478c0af7c1baf2.mp3?Expires=1759984192&OSSAccessKeyId=LTAI5tGLnRTkBjLuYPjNcKQ8&Signature=wyJm3fUYzest7MEppR3wuognbEU%3D', 'status': 2, 'ced': ''}, 'extra_info': {'audio_length': 3636, 'audio_sample_rate': 32000, 'audio_size': 59892, 'bitrate': 128000, 'word_count': 20, 'invisible_character_ratio': 0, 'usage_characters': 39, 'audio_format': 'mp3', 'audio_channel': 1}, 'trace_id': '05351bbff5dda323eb478c0af7c1baf2', 'base_resp': {'status_code': 0, 'status_msg': 'success'}}
+[MINIMAX] 语音合成成功: audio_url=https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/audio/effect/05351bbff5dda323eb478c0af7c1baf2.mp3?Expires=1759984192&OSSAccessKeyId=LTAI5tGLnRTkBjLuYPjNcKQ8&Signature=wyJm3fUYzest7MEppR3wuognbEU=, duration=3636ms
+[TTS] Minimax 合成成功: url=https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/audio/effect/05351bbff5dda323eb478c0af7c1baf2.mp3?Expires=1759984192&OSSAccessKeyId=LTAI5tGLnRTkBjLuYPjNcKQ8&Signature=wyJm3fUYzest7MEppR3wuognbEU=, duration=3636ms
+[TTS] 合成成功，生成音频URL: https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/audio/effect/05351bbff5dda323eb478c0af7c1baf2.mp3?Expires=1759984192&OSSAccessKeyId=LTAI5tGLnRTkBjLuYPjNcKQ8&Signature=wyJm3fUYzest7MEppR3wuognbEU=, 时长: 3636ms

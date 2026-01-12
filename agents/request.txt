@@ -1,0 +1,85 @@
+🔍 [DEBUG-素材请求检测] 将使用的模型: openai/gpt-5-chat
+2025-10-11T08:52:49.433312Z [info     ] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 400 Bad Request" [httpx] api_variant=local_dev assistant_id=29a19d66-3ca5-4e79-98ac-d9df8eb8cd3b graph_id=agent langgraph_api_version=0.2.130 langgraph_node=multi_subgraph_parallel request_id=6ed1540b-c86e-4979-b149-e732683b5704 run_attempt=1 run_id=1f0a67fa-8e41-6ca5-a124-48874313db9e thread_id=acc4405b-7491-4da3-be28-1647178a5042 thread_name=MainThread
+🔍 [DEBUG-素材请求检测] ❌ AI检测素材请求异常: Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\n  "error": {\n    "message": "Invalid \'max_output_tokens\': integer below minimum value. Expected a value >= 16, but got 10 instead.",\n    "type": "invalid_request_error",\n    "param": "max_output_tokens",\n    "code": "integer_below_min_value"\n  }\n}', 'provider_name': 'OpenAI'}}, 'user_id': 'user_2sXLknIPWY5jE4tUi7CjAGVV1lv'}
+🔍 [DEBUG-素材请求检测] 异常详情:
+Traceback (most recent call last):
+  File "/home/liuz747/extra/huanmu/MAS/utils.py", line 2749, in detect_image_request
+    response = await client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liuz747/extra/huanmu/MAS/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 2454, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/liuz747/extra/huanmu/MAS/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1784, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liuz747/extra/huanmu/MAS/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1584, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\n  "error": {\n    "message": "Invalid \'max_output_tokens\': integer below minimum value. Expected a value >= 16, but got 10 instead.",\n    "type": "invalid_request_error",\n    "param": "max_output_tokens",\n    "code": "integer_below_min_value"\n  }\n}', 'provider_name': 'OpenAI'}}, 'user_id': 'user_2sXLknIPWY5jE4tUi7CjAGVV1lv'}
+
+🔍 [DEBUG-素材请求检测] 使用关键词兜底检测...
+🔍 [DEBUG-素材请求检测] 关键词检测结果: False
+🔍 [DEBUG-素材请求检测] 关键词兜底最终结果: False
+[MATERIAL] ❌ 未检测到素材请求
+🚀 开始异步并行执行子图...
+
+🧠 === 智能工具规划开始 ===
+💬 最近用户消息: 你好 喔，你叫什么名字啊，吃过饭了吗
+[LLM] request -> provider: openrouter, model: x-ai/grok-code-fast-1
+[LLM] routing -> OpenRouter | model: x-ai/grok-code-fast-1 | base_url: https://openrouter.ai/api/v1
+🚀 调用LLM进行工具规划...
+[LLM] request -> provider: openrouter, model: x-ai/grok-code-fast-1
+[LLM] routing -> OpenRouter | model: x-ai/grok-code-fast-1 | base_url: https://openrouter.ai/api/v1
+[LLM] request -> provider: openrouter, model: x-ai/grok-code-fast-1
+[LLM] routing -> OpenRouter | model: x-ai/grok-code-fast-1 | base_url: https://openrouter.ai/api/v1
+================================================================================
+🔍 [DEBUG-邀约判断] 开始执行judge_invitation_state
+================================================================================
+🔍 [DEBUG-邀约判断] 获取到 1 条消息
+2025-10-11T08:52:50.756902Z [info     ] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK" [httpx] api_variant=local_dev assistant_id=29a19d66-3ca5-4e79-98ac-d9df8eb8cd3b graph_id=agent langgraph_api_version=0.2.130 langgraph_node=planning request_id=6ed1540b-c86e-4979-b149-e732683b5704 run_attempt=1 run_id=1f0a67fa-8e41-6ca5-a124-48874313db9e thread_id=acc4405b-7491-4da3-be28-1647178a5042 thread_name=asyncio_5
+2025-10-11T08:52:50.775858Z [info     ] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK" [httpx] api_variant=local_dev assistant_id=29a19d66-3ca5-4e79-98ac-d9df8eb8cd3b graph_id=agent langgraph_api_version=0.2.130 langgraph_node=analyze_decision request_id=6ed1540b-c86e-4979-b149-e732683b5704 run_attempt=1 run_id=1f0a67fa-8e41-6ca5-a124-48874313db9e thread_id=acc4405b-7491-4da3-be28-1647178a5042 thread_name=asyncio_10
+2025-10-11T08:52:51.202057Z [info     ] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK" [httpx] api_variant=local_dev assistant_id=29a19d66-3ca5-4e79-98ac-d9df8eb8cd3b graph_id=agent langgraph_api_version=0.2.130 langgraph_node=analyze_decision request_id=6ed1540b-c86e-4979-b149-e732683b5704 run_attempt=1 run_id=1f0a67fa-8e41-6ca5-a124-48874313db9e thread_id=acc4405b-7491-4da3-be28-1647178a5042 thread_name=asyncio_2
+[DEBUG-意图分析] 原始模型响应: {"intent_type": "general_chat", "confidence": 1.0, "extracted_info": {}, "requires_action": []}
+[JSON解析-意图分析] 直接解析成功
+2025-10-11T08:52:55.564130Z [info     ] 响应验证完成 - 意图分析: 5 个字段           [response_validator] api_variant=local_dev assistant_id=29a19d66-3ca5-4e79-98ac-d9df8eb8cd3b graph_id=agent langgraph_api_version=0.2.130 langgraph_node=analyze_decision request_id=6ed1540b-c86e-4979-b149-e732683b5704 run_attempt=1 run_id=1f0a67fa-8e41-6ca5-a124-48874313db9e thread_id=acc4405b-7491-4da3-be28-1647178a5042 thread_name=asyncio_2
+[JSON解析-意图分析] 响应验证完成
+[DEBUG-意图分析] 解析结果: {'customer_intent': CustomerIntent(intent_type='general_chat', confidence=1.0, extracted_info={}, requires_action=[]), 'intent_type': 'general_chat', 'confidence': 1.0, 'extracted_info': {}, 'requires_action': []}
+📝 LLM原始响应: []
+[DEBUG-工具规划] 原始模型响应: []
+[JSON解析-工具规划] 直接解析成功
+🔧 解析并过滤后的工具列表: []
+🎯 最终工具规划: []
+🧠 === 智能工具规划结束 ===
+
+
+🔧 === 并行工具执行开始 ===
+📝 没有需要执行的工具
+[DEBUG-状态评估] 原始模型响应: {
+    "emotional_state": {
+        "security_level": 0.8,
+        "familiarity_level": 0.9,
+        "comfort_level": 0.8,
+        "gain_level": 0.5,
+        "recognition_level": 0.5,
+        "intimacy_level": 0.6,
+        "trust_level": 0.5
+    },
+    "customer_intent_level": "low",
+    "customer_info": {
+        "name": null,
+        "phone": null,
+        "appointment_time": null,
+        "preferred_service": null
+    }
+}
+[JSON解析-状态评估] 直接解析成功
+2025-10-11T08:52:59.207160Z [info     ] 响应验证完成 - 状态评估: 3 个字段           [response_validator] api_variant=local_dev assistant_id=29a19d66-3ca5-4e79-98ac-d9df8eb8cd3b graph_id=agent langgraph_api_version=0.2.130 langgraph_node=analyze_decision request_id=6ed1540b-c86e-4979-b149-e732683b5704 run_attempt=1 run_id=1f0a67fa-8e41-6ca5-a124-48874313db9e thread_id=acc4405b-7491-4da3-be28-1647178a5042 thread_name=asyncio_10
+[JSON解析-状态评估] 响应验证完成
+[DEBUG-状态评估] 解析结果: {'emotional_state': EmotionalState(security_level=0.8, familiarity_level=0.9, comfort_level=0.8, intimacy_level=0.6, gain_level=0.5, recognition_level=0.5, trust_level=0.5), 'customer_intent_level': 'low', 'customer_info': {'name': None, 'phone': None, 'appointment_time': None, 'preferred_service': None}}
+邀约状态判断失败: Invalid format specifier ' 1,
+        "schedule_time": "2025-08-09T10:30:00+08:00", 
+        "invitation_project": null
+        ' for object of type 'str'
+[DEBUG] 可选工具已调用，情绪状态分析已执行
+[DEBUG] 更新子图输出到状态中
+[LLM] request -> provider: openrouter, model: deepseek/deepseek-chat-v3.1
+[LLM] routing -> OpenRouter | model: deepseek/deepseek-chat-v3.1 | base_url: https://openrouter.ai/api/v1
