@@ -462,7 +462,7 @@ def _generate_and_evaluate_action(
         verification_model = config_dict.get("verification_model") or config_dict.get("model_name", "x-ai/grok-code-fast-1")
 
         # 确保使用openrouter支持的模型，避免使用不存在的模型
-        if verification_model.startswith("openai/gpt-5") or verification_model == "openai/gpt-5-chat":
+        if verification_model.startswith("openai/gpt-5") or verification_model == "meta-llama/llama-3.3-70b-instruct:free":
             verification_model = "x-ai/grok-code-fast-1"
         elif verification_model.startswith("gpt-5") and "/" not in verification_model:
             verification_model = "x-ai/grok-code-fast-1"

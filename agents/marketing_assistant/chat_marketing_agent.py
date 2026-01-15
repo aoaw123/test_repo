@@ -39,7 +39,7 @@ from pydantic import BaseModel, Field
 from json_parser_utils import robust_json_parse
 
 # 导入营销工具
-from agents.marketing_assistant.marketing_tool import get_current_time, web_search_tool, marketing_copy_generator
+from agents.marketing_assistant.marketing_tool import get_current_time, web_search_tool, marketing_copy_generator, product_content_analyzer
 from agents.marketing_assistant.marketing_tool.time_tool import TimeInfo
 # 导入人设提示词模板
 from agents.marketing_assistant.persona_prompt_template import PersonaPromptTemplate
@@ -231,12 +231,12 @@ class ChatMarketingNodes:
         self.persona_prompt = "\n\n".join(persona_parts)
         
         # 创建工具和LLM
-        self.tools = [get_current_time, web_search_tool, marketing_copy_generator]
+        self.tools = [get_current_time, web_search_tool, marketing_copy_generator, product_content_analyzer]
         # print(f"📦 工具列表初始化完成，共{len(self.tools)}个工具")
         
         try:
             self.planner_llm = self._create_llm(temperature=0.1, streaming=False)  # 计划需要更精确，禁用流式以支持structured output
-            self.executor_llm = self._create_llm(temperature=0.6)  # 执行可以更有创意
+            self.executor_llm = self._create_llm(temperature=0.6, streaming=False)  # 执行器需要禁用流式以支持工具调用
             
             
             self.planner = self._create_planner()
@@ -570,7 +570,7 @@ class ChatMarketingNodes:
                 raise ValueError(f"无效的对话类型: {conversation_type}，有效类型: {available_conversation_types}")
             
             # 提取工具名称
-            available_tools = ["get_current_time", "web_search_tool", "marketing_copy_generator"]
+            available_tools = ["get_current_time", "web_search_tool", "marketing_copy_generator", "product_content_analyzer"]
             planned_tools = []
             execution_plan_lower = execution_plan.lower()
             for tool in available_tools:
@@ -940,7 +940,7 @@ async def create_final_output(state: ChatMarketingState) -> Dict[str, Any]:
 
         llm = create_llm(
             model_provider=cfg.get("model_provider", "openrouter"),
-            model_name=cfg.get("model_name", "openai/gpt-5-chat"),
+            model_name=cfg.get("model_name", "meta-llama/llama-3.3-70b-instruct:free"),
             temperature=0.7
         )
 

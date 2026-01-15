@@ -6,10 +6,12 @@
 from .time_tool import get_current_time, TimeInfo
 from .web_search_tool import web_search_tool
 from .marketing_agent_tool import marketing_copy_generator
+from .product_analysis_tool import product_content_analyzer
 
 __all__ = [
     "get_current_time",
     "web_search_tool",
     "marketing_copy_generator",
+    "product_content_analyzer",
     "TimeInfo"
 ]

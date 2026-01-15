@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(source:*)",
+      "Bash(pip show:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(timeout 10 langgraph dev --help:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(uv:*)",
+      "Bash(langgraph:*)",
+      "WebSearch",
+      "Bash(grep:*)",
+      "Bash(echo '检查还有多少文件使用 openai/gpt-5-chat:' grep -r openai/gpt-5-chat /mnt/e/claude/MAS --include=*.py --include=*.json)",
+      "Bash(echo:*)",
+      "Bash(echo echo '检查当前工作目录的 Python 文件：' grep -r openai/gpt-5-chat /mnt/e/claude/MAS/*.py /mnt/e/claude/MAS/agents/**/*.py)",
+      "Bash(journalctl:*)",
+      "Bash(ls:*)",
+      "Bash(ps:*)",
+      "Bash(kill:*)",
+      "Bash(find:*)"
+    ]
+  }
+}

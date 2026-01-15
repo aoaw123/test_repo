@@ -84,8 +84,8 @@ def marketing_copy_generator(requirement: str, conversation_memory: str = "", mi
         
         prompt = "".join(prompt_parts)
         
-        # 调用LLM生成营销文案 - 使用ChatGPT-5
-        llm = create_llm("openrouter", "openai/gpt-5-chat", temperature=0.6)
+        # 调用LLM生成营销文案 - 使用免费模型
+        llm = create_llm("openrouter", "meta-llama/llama-3.3-70b-instruct:free", temperature=0.6)
         response = llm.invoke(prompt)
         
         # 解析生成的文案并返回结构化数据

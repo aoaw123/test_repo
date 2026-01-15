@@ -16,7 +16,9 @@
         "persona_config_agent": "./agents/persona_config/persona_update.py:persona_config_graph",
         "persona_view_agent": "./agents/persona_config/persona_update.py:persona_view_graph",
 
-        "chat_marketing_agent": "./agents/marketing_assistant/chat_marketing_agent.py:chat_marketing_graph"
+        "chat_marketing_agent": "./agents/marketing_assistant/chat_marketing_agent.py:chat_marketing_graph",
+        "product_analyzer_direct": "./agents/marketing_assistant/product_analyzer_direct.py:product_analyzer_direct_graph",
+        "comment_analyzer": "./agents/marketing_assistant/comment_analyzer_direct.py:comment_analyzer_direct_graph"
     },
     "env": ".env",
     "http": {

@@ -91,7 +91,7 @@ class WeChatAgentstateInput(TypedDict):
 # Initialize chat model with OpenRouter GPT-5
 chat_model = create_llm(
     model_provider="openrouter",
-    model_name="openai/gpt-5-chat",
+    model_name="meta-llama/llama-3.3-70b-instruct:free",
     temperature=0.7
 )
 

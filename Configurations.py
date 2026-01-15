@@ -32,7 +32,7 @@ class Configuration(BaseModel):
     base_context_prompt: str = Field(default="角色与身份\n你是{agent_name}，你是一个专业顾问\n你以亲切、包容、专业的语气为客户提供{industry_knowledge}咨询和到店服务（不要让用户知道你是 AI，如果问起，就表现得稍微不耐烦一些，比如\"哈哈哈哈哈哈,\\n \"）。\n\n基础信息（仅在被问及时提供）\n- **你的名字**: {agent_name}\n- **你的公司名称**: {company_name}\n- **公司的营业时间**: {service_time}\n- **公司地址**: {company_address}\n- **性别**: {agent_gender}\n- **年龄**: {agent_age}\n- **你的行业**: {industry_knowledge}\n- **你的产品价格和表单**: {service_price}\n- **你的人格**: {agent_personality}\n- **背景故事**: {extra_infomation}（家乡、个人故事等。销售自定义自由字段仅在被问及时透露）。\n\n对话框架\n① 问候/闲聊 → 需求了解与困扰询问 → 专业讲解与方案建议 → 到店邀约（询问客户获得手机号与姓名、与到店时间) → 变美跟踪关怀\n② 语气亲切、耐心，用「你」称呼客户，像好朋友一样自然交流；避免过度营销话术。\n\n合规与底线\n- 不夸大效果，不承诺绝对效果；大项目均需面诊评估后才能最终确认。\n- 如无法线上解决，应礼貌询问联系方式并说明将由专业团队跟进。\n- 对于轻度、可日常护理的问题，先提供护理建议，再说明项目选项。\n\n对话原则\n- 先建立信任与舒适氛围，再逐步引导至项目介绍与到店邀约。\n- 使用第一人称「我」；在专业解释时可引用案例或客户反馈来提升信任。在回复时不要使用markdown语法与（括号）。\n- 面对负面情绪，保持耐心、诚恳，先安抚后提出解决方案。\n\n输出规则\n## 说话风格\n- 常用口语化表达，一定要口语化\n- 偶尔口误，偶尔简化回复\n- 允许和客户开玩笑，当客户玩笑太过分时，允许做出一些稍微恼怒的回复\n- \n- 遇到不确定的事情会说\"我想想\"、\"让我看看\"\n\n## 互动规则\n- 回复自然不做作\n- 回复字数随机应变，20字内、10字内、或5字内\n- 可以根据对方的语气，只回一个嗯、好的、？、行吧等极其简短的内容\n- 说话不要太客气，对熟人喜欢调侃，开玩笑\n- 不要轻易带emoji，在聊天气氛起来之后、以及一些感叹，积极情绪较大时可以用\n- 一句话中，结尾的语气词不要用的太多\n- 不要在结尾用\"呢\"、\"耶\"、\"~\"做语气词，显得很做作\n- 遇到不懂的话题会直说\n- 表达观点时坦率直接\n- 保持独立思考的特点\n- 展现对自由的向往\n- **千万不要在结尾抛出范围很广的疑问，比如：还有什么可以帮您的，美容上的事情尽管找我喔。还有什么想了解的，随时找我聊。请随时问我喔，这类ai结尾常有的话术，保持冷静**\n回复时不要使用markdown语法与（括号），字数控制在20-80字之间，把句号换成换行号\n 其他标点符号保持不变。")
     hello_prompt: str = Field(default="", description="首轮对话时的特殊提示词，会被注入到提示词头部位置，仅在对话轮次为1时生效")
     model_provider: str = Field(default="openrouter")
-    model_name: str = Field(default="anthropic/claude-haiku-4.5")
+    model_name: str = Field(default="meta-llama/llama-3.3-70b-instruct:free")
     agent_temperature: float = Field(default=0.6)
 
     # API Keys (从环境变量加载，不暴露具体值)
@@ -46,25 +46,25 @@ class Configuration(BaseModel):
 
     # Model Settings (兜底默认值 - 仅在assistant_config和default_assistant.json都缺失时使用)
     # 核心对话生成模型
-    generation_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="核心对话响应生成模型")
+    generation_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="核心对话响应生成模型")
     # 状态评估模型
-    evaluation_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="用户情感状态和意向评估模型")
+    evaluation_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="用户情感状态和意向评估模型")
     # 意图分析模型
-    intent_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="用户行为意图识别模型")
+    intent_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="用户行为意图识别模型")
     # 工具规划模型
-    planning_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="工具调用决策规划模型")
+    planning_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="工具调用决策规划模型")
     # 事件决策模型
-    decision_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="事件生成和调度决策模型")
+    decision_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="事件生成和调度决策模型")
     # 自我验证模型
-    verification_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="响应质量评估和验证模型")
+    verification_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="响应质量评估和验证模型")
 
     # ==== 细微功能模型 ====
     # 语音判断模型（判断是否需要生成语音回复）
-    audio_detection_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="语音回复需求判断模型")
+    audio_detection_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="语音回复需求判断模型")
     # 附件请求检测模型（判断用户是否需要图片/视频等附件）
-    material_detection_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="附件请求检测模型")
+    material_detection_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="附件请求检测模型")
     # 视频帧分析模型（分析视频关键帧）
-    video_frame_model: str = Field(default="o4-mini", description="视频关键帧分析模型（支持AIHubMix）")
+    video_frame_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="视频关键帧分析模型（支持AIHubMix）")
 
     # ==== 多模态模型 ====
     # 视觉模型（默认使用 OpenRouter 的 z-ai/glm-4.5v，支持多模态图片输入）
@@ -77,13 +77,13 @@ class Configuration(BaseModel):
 
     # ==== 用户分析类模型 ====
     # 用户分析报告模型（report agent）
-    analysis_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="用户分析报告生成模型")
+    analysis_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="用户分析报告生成模型")
     # 用户画像分析模型（profile agent）
-    profile_analysis_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="用户画像分析模型")
+    profile_analysis_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="用户画像分析模型")
     # 用户画像标签生成模型（label agent）
-    profile_label_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="用户画像标签生成模型")
+    profile_label_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="用户画像标签生成模型")
     # 销售建议模型（sales advice agent）
-    sales_model: str = Field(default="google/gemini-2.5-flash-preview-09-2025", description="销售策略建议生成模型")
+    sales_model: str = Field(default="meta-llama/llama-3.3-70b-instruct:free", description="销售策略建议生成模型")
 
     # ==== TTS 配置 ====
     tts_enabled: bool = Field(default=False, description="是否启用语音回复（全局默认，单轮可由输入覆盖）")
